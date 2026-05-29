@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Frames by MK — Photography & Cinematography</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --beige: #F5EFE6;
+    --blush: #E8C9B8;
+    --blush-deep: #D4A896;
+    --warm-brown: #8B6355;
+    --text-dark: #3A2A22;
+    --text-mid: #7A5A4E;
+    --text-soft: #A88070;
+    --gold: #C9956A;
+    --cream: #FAF6F0;
+    --white: #FFFCF9;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    background: rgba(250,246,240,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,160,130,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; letter-spacing: 0.12em; color: var(--text-dark); text-decoration: none; }
+  .nav-logo span { font-style: italic; color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; font-weight: 400; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; background: linear-gradient(160deg, #FAF0E8 0%, #F0DDD0 40%, #E8CAB5 100%); padding: 7rem 2rem 4rem; }
+  .hero-circle { position: absolute; border-radius: 50%; background: rgba(201,149,106,0.08); }
+  .hero-circle.c1 { width: 600px; height: 600px; top: -120px; right: -100px; }
+  .hero-circle.c2 { width: 400px; height: 400px; bottom: -80px; left: -80px; background: rgba(232,201,184,0.12); }
+  .hero-tagline { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; font-weight: 400; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 8vw, 6rem); font-weight: 300; line-height: 1.05; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .hero-title em { font-style: italic; color: var(--warm-brown); }
+  .hero-sub { font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-soft); margin-top: 1rem; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.9rem 2.4rem; border: 1px solid var(--warm-brown); color: var(--warm-brown); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; font-weight: 400; transition: all 0.35s; background: transparent; cursor: pointer; }
+  .hero-cta:hover { background: var(--warm-brown); color: var(--white); }
+  .scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.4rem; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-soft); animation: bounce 2.2s infinite; }
+  .scroll-hint svg { width: 16px; height: 16px; stroke: var(--text-soft); }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-label { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 400; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.15; color: var(--text-dark); margin-bottom: 1.2rem; }
+  .section-title em { font-style: italic; color: var(--warm-brown); }
+  .divider { width: 48px; height: 1px; background: var(--blush-deep); margin: 1.2rem 0 2rem; }
+
+  /* ABOUT */
+  #about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; background: var(--white); }
+  .about-img-wrap { position: relative; aspect-ratio: 4/5; background: var(--blush); overflow: hidden; border-radius: 2px; }
+  .about-img-inner { width: 100%; height: 100%; background: linear-gradient(135deg, #E8C9B8 0%, #D4A896 40%, #C9956A 100%); display: flex; align-items: center; justify-content: center; }
+  .camera-icon { font-size: 5rem; opacity: 0.25; }
+  .about-img-badge { position: absolute; bottom: 1.5rem; right: -1.5rem; background: var(--cream); border: 1px solid var(--blush); padding: 1rem 1.4rem; font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; box-shadow: 0 4px 24px rgba(140,90,70,0.08); color: var(--text-mid); }
+  .about-text p { font-size: 1.02rem; line-height: 1.85; color: var(--text-mid); font-weight: 300; margin-bottom: 1.2rem; }
+  .about-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .stat-item { border-top: 1px solid var(--blush); padding-top: 1rem; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; color: var(--warm-brown); line-height: 1; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-soft); margin-top: 0.3rem; }
+
+  /* SERVICES */
+  #services { background: var(--cream); text-align: center; }
+  .services-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .service-card { background: var(--white); border: 1px solid rgba(200,150,120,0.15); padding: 2.5rem 1.5rem; text-align: center; border-radius: 2px; transition: all 0.35s; }
+  .service-card:hover { transform: translateY(-5px); border-color: var(--blush-deep); box-shadow: 0 12px 40px rgba(140,90,70,0.08); }
+  .service-icon { font-size: 2.2rem; margin-bottom: 1.2rem; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--text-dark); margin-bottom: 0.7rem; }
+  .service-desc { font-size: 0.82rem; color: var(--text-soft); line-height: 1.7; font-weight: 300; }
+
+  /* PORTFOLIO */
+  #portfolio { background: var(--white); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 3rem; }
+  .portfolio-item { overflow: hidden; border-radius: 2px; cursor: pointer; position: relative; aspect-ratio: 4/3; }
+  .portfolio-item.tall { grid-row: span 2; aspect-ratio: unset; }
+  .portfolio-item.wide { grid-column: span 2; aspect-ratio: unset; height: 260px; }
+  .port-bg { width: 100%; height: 100%; transition: transform 0.5s ease; display: flex; align-items: center; justify-content: center; }
+  .portfolio-item:hover .port-bg { transform: scale(1.04); }
+  .port-overlay { position: absolute; inset: 0; background: rgba(58,42,34,0); transition: background 0.35s; display: flex; align-items: flex-end; padding: 1.2rem; }
+  .portfolio-item:hover .port-overlay { background: rgba(58,42,34,0.45); }
+  .port-label { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: #FFFCF9; font-style: italic; opacity: 0; transition: opacity 0.35s; }
+  .portfolio-item:hover .port-label { opacity: 1; }
+  .bg1 { background: linear-gradient(135deg,#EAD5C5,#D4A896); }
+  .bg2 { background: linear-gradient(135deg,#DFC8B5,#C9956A); }
+  .bg3 { background: linear-gradient(135deg,#F0E0D0,#E8C9B8); }
+  .bg4 { background: linear-gradient(135deg,#C5B0A0,#A88070); }
+  .bg5 { background: linear-gradient(135deg,#E5D0BE,#D4A896); }
+  .bg6 { background: linear-gradient(135deg,#CDB8A8,#B89580); }
+  .bg7 { background: linear-gradient(135deg,#F5E5D5,#EAC9A8); }
+  .port-icon { font-size: 3rem; opacity: 0.2; }
+
+  /* PROCESS */
+  #process { background: var(--beige); text-align: center; }
+  .process-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; margin-top: 3.5rem; position: relative; }
+  .process-steps::before { content: ''; position: absolute; top: 1.8rem; left: 12.5%; right: 12.5%; height: 1px; background: var(--blush-deep); z-index: 0; }
+  .process-step { position: relative; z-index: 1; }
+  .step-num { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--white); border: 1px solid var(--blush-deep); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--warm-brown); font-style: italic; }
+  .step-title { font-size: 0.85rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.5rem; letter-spacing: 0.05em; }
+  .step-desc { font-size: 0.78rem; color: var(--text-soft); line-height: 1.65; font-weight: 300; }
+
+  /* CONTACT */
+  #contact { background: var(--white); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+  .contact-info p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.8; font-weight: 300; margin-bottom: 2rem; }
+  .contact-detail { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .contact-detail svg { width: 18px; height: 18px; stroke: var(--gold); flex-shrink: 0; }
+  .contact-detail span { font-size: 0.88rem; color: var(--text-mid); font-weight: 300; }
+  .social-row { display: flex; gap: 1rem; margin-top: 2rem; }
+  .social-btn { padding: 0.55rem 1.2rem; border: 1px solid var(--blush); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: all 0.3s; background: transparent; cursor: pointer; }
+  .social-btn:hover { background: var(--blush); color: var(--text-dark); }
+
+  /* FORM */
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft); }
+  .form-group input, .form-group select, .form-group textarea { background: var(--cream); border: 1px solid rgba(200,150,120,0.25); padding: 0.85rem 1rem; font-size: 0.88rem; color: var(--text-dark); font-family: 'Jost', sans-serif; font-weight: 300; border-radius: 2px; outline: none; transition: border-color 0.3s; resize: none; width: 100%; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blush-deep); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn { padding: 1rem 2.8rem; background: var(--warm-brown); color: var(--white); border: none; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; font-family: 'Jost', sans-serif; font-weight: 400; cursor: pointer; transition: all 0.35s; align-self: flex-start; border-radius: 2px; }
+  .submit-btn:hover { background: var(--text-dark); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { background: var(--text-dark); color: var(--blush); text-align: center; padding: 2.5rem 3rem; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 300; }
+  footer span { color: var(--gold); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; letter-spacing: 0.05em; }
+
+  @media (max-width: 900px) {
+    #about, .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid, .process-steps { grid-template-columns: repeat(2,1fr); }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .process-steps::before { display: none; }
+    .about-img-badge { right: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">Frames <span>by MK</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Book a Shoot</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-circle c1"></div>
+  <div class="hero-circle c2"></div>
+  <p class="hero-tagline">Photography &amp; Cinematography</p>
+  <h1 class="hero-title">Frames <em>by</em> MK</h1>
+  <p class="hero-sub">Weddings &nbsp;·&nbsp; Portraits &nbsp;·&nbsp; Commercial &nbsp;·&nbsp; Events</p>
+  <a href="#portfolio" class="hero-cta">
+    View Portfolio
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap">
+    <div class="about-img-inner"><span class="camera-icon">📷</span></div>
+    <div class="about-img-badge">Est. Hyderabad</div>
+  </div>
+  <div class="about-text">
+    <p class="section-label">The Artist</p>
+    <h2 class="section-title">Every frame tells a <em>story</em></h2>
+    <div class="divider"></div>
+    <p>I'm MK — a photographer and cinematographer based in Hyderabad, passionate about capturing the quiet, golden moments that words can't quite reach. From grand wedding celebrations to intimate portraits and polished commercial work, each project is a canvas I approach with fresh eyes.</p>
+    <p>My style is warm, editorial, and timeless — rooted in natural light and honest emotion. Whether it's a single photograph or a full cinematic film, I'm here to create something that lasts.</p>
+    <div class="about-stats">
+      <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Shoots Done</div></div>
+      <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Happy Clients</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What I Offer</p>
+  <h2 class="section-title">Crafted for every <em>occasion</em></h2>
+  <div class="divider" style="margin: 1rem auto 0;"></div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">💍</div><div class="service-title">Weddings &amp; Events</div><div class="service-desc">Full-day coverage capturing every emotion, from the first look to the last dance. Photo + cinematic film packages available.</div></div>
+    <div class="service-card"><div class="service-icon">🌸</div><div class="service-title">Portraits &amp; Fashion</div><div class="service-desc">Headshots, editorial portraits, and fashion shoots. Styled to bring out the best of you in every frame.</div></div>
+    <div class="service-card"><div class="service-icon">🎬</div><div class="service-title">Cinematography</div><div class="service-desc">Cinematic storytelling for weddings, brand films, reels, and personal projects. Every frame intentional.</div></div>
+    <div class="service-card"><div class="service-icon">📦</div><div class="service-title">Commercial &amp; Product</div><div class="service-desc">Brand photography and product shoots for businesses looking to elevate their visual identity.</div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <p class="section-label">Selected Work</p>
+  <h2 class="section-title">The <em>Gallery</em></h2>
+  <div class="divider"></div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item tall"><div class="port-bg bg1"><span class="port-icon">🤍</span></div><div class="port-overlay"><span class="port-label">Wedding Moments</span></div></div>
+    <div class="portfolio-item"><div class="port-bg bg2"><span class="port-icon">🌸</span></div><div class="port-overlay"><span class="port-label">Portrait Series</span></div></div>
+    <div class="portfolio-item"><div class="port-bg bg3"><span class="port-icon">✨</span></div><div class="port-overlay"><span class="port-label">Fashion Editorial</span></div></div>
+    <div class="portfolio-item wide"><div class="port-bg bg4" style="height:100%"><span class="port-icon">🎬</span></div><div class="port-overlay"><span class="port-label">Cinematic Film</span></div></div>
+    <div class="portfolio-item"><div class="port-bg bg5"><span class="port-icon">💼</span></div><div class="port-overlay"><span class="port-label">Commercial</span></div></div>
+    <div class="portfolio-item"><div class="port-bg bg6"><span class="port-icon">🎊</span></div><div class="port-overlay"><span class="port-label">Events</span></div></div>
+    <div class="portfolio-item"><div class="port-bg bg7"><span class="port-icon">🌅</span></div><div class="port-overlay"><span class="port-label">Golden Hour</span></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <p class="section-label">How It Works</p>
+  <h2 class="section-title">From vision to <em>memory</em></h2>
+  <div class="divider" style="margin: 1rem auto 0;"></div>
+  <div class="process-steps">
+    <div class="process-step"><div class="step-num">01</div><div class="step-title">Connect</div><div class="step-desc">Reach out via the form or WhatsApp. Tell me about your vision and preferred dates.</div></div>
+    <div class="process-step"><div class="step-num">02</div><div class="step-title">Plan</div><div class="step-desc">We discuss the vibe, location, mood board, and all the details that matter to you.</div></div>
+    <div class="process-step"><div class="step-num">03</div><div class="step-title">Shoot</div><div class="step-desc">On the day, I take care of every frame while you simply live in the moment.</div></div>
+    <div class="process-step"><div class="step-num">04</div><div class="step-title">Deliver</div><div class="step-desc">Edited photos and films delivered via a private gallery link within the agreed timeline.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p class="section-label">Let's Connect</p>
+      <h2 class="section-title">Book your <em>shoot</em></h2>
+      <div class="divider"></div>
+      <p>Every great photo starts with a conversation. Reach out to check availability, discuss your ideas, or just say hello — I'd love to hear from you.</p>
+      <div class="contact-detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span>kollumanvik719@gmail.com</span>
+      </div>
+      <div class="contact-detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21L8.5 10.5s1 3 5 5l1.113-1.724a1 1 0 011.21-.502l4.493 1.498A1 1 0 0121 15.72V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <span>+91 93904 64371</span>
+      </div>
+      <div class="contact-detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>Hyderabad, Telangana</span>
+      </div>
+      <div class="social-row">
+        <a href="#" class="social-btn">Instagram</a>
+        <a href="https://wa.me/919390464371" class="social-btn">WhatsApp</a>
+        <a href="mailto:kollumanvik719@gmail.com" class="social-btn">Gmail</a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Arjun" /></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Sharma" /></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="hello@email.com" /></div>
+      <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 " /></div>
+      <div class="form-group">
+        <label>Type of Shoot</label>
+        <select>
+          <option value="">Select a service</option>
+          <option>Wedding Photography</option>
+          <option>Wedding Cinematography</option>
+          <option>Wedding Photo + Film Package</option>
+          <option>Portrait Session</option>
+          <option>Fashion / Editorial</option>
+          <option>Commercial / Product</option>
+          <option>Event Coverage</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Preferred Date</label><input type="date" /></div>
+        <div class="form-group">
+          <label>Approximate Budget</label>
+          <select>
+            <option value="">Select range</option>
+            <option>Under ₹15,000</option>
+            <option>₹15,000 – ₹30,000</option>
+            <option>₹30,000 – ₹60,000</option>
+            <option>₹60,000+</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Tell me about your vision</label><textarea rows="4" placeholder="Share any ideas, inspiration, or details about your shoot..."></textarea></div>
+      <button class="submit-btn" onclick="this.textContent='Message Sent ✓'; this.style.background='#8B6355';">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 &nbsp;<span>Frames by MK</span>&nbsp; · All rights reserved · Hyderabad</p>
+</footer>
+
+</body>
+</html>
